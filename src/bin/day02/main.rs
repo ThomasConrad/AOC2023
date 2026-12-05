@@ -30,7 +30,7 @@ fn part1(input: &[u8]) -> u32 {
 fn part2(input: &[u8]) -> u32 {
     let unique: HashSet<_> = input.iter().copied().collect();
     let mut nodes: Vec<_> = unique.into_iter().collect();
-    nodes.sort_by_key(|&color| Reverse((COLS[color as usize] as i32 - 1).rem_euclid(5)));
+    nodes.sort_by_key(|&color| Reverse((COLS[color as usize] as i32 - 1).rem_euclid(6)));
 
     (input.len() - nodes.len()) as u32 * 6 + part1(&nodes)
 }
