@@ -42,15 +42,15 @@ fn press(button: &Butns, curr: &mut u32) {
 fn main() -> Result<(), Box<dyn Error>> {
     let input = [
         Butns::Nill,
-        Butns::Add(9),        //1
-        Butns::Bksp,          // 2
-        Butns::Mult(9),       // 3
-        Butns::Div(2),        // 4
-        Butns::Mult(5),       // 5
-        Butns::Oct,           // 6
-        Butns::Replace(1, 9), // 7
-        Butns::Replace(0, 2), // 8
-        Butns::Add(3),        // 9
+        Butns::Add(9),
+        Butns::Bksp,
+        Butns::Mult(9),
+        Butns::Div(2),
+        Butns::Mult(5),
+        Butns::Oct,
+        Butns::Replace(1, 9),
+        Butns::Replace(0, 2),
+        Butns::Add(3),
     ];
 
     let mut nums = HashSet::new();
@@ -62,7 +62,6 @@ fn main() -> Result<(), Box<dyn Error>> {
                 press(button1, &mut curr);
                 press(button2, &mut curr);
                 press(button3, &mut curr);
-                // println!("{:?} {:?} {:?} {}", button1, button2, button3, curr);
                 nums.insert(curr);
             }
         }
@@ -70,8 +69,6 @@ fn main() -> Result<(), Box<dyn Error>> {
     println!("{}", nums.iter().sum::<u32>());
 
     // EVERY POSSIBLE NUMBER!!!
-    // we can enmerate every single possible state!
-
     let mut new = vec![0u16];
     let mut nums = HashSet::<u16>::new();
     nums.insert(0);
@@ -81,7 +78,6 @@ fn main() -> Result<(), Box<dyn Error>> {
             for num in &new {
                 let mut after = *num as u32;
                 press(button, &mut after);
-                println!("{}", after);
                 if after < 10000 && !nums.contains(&{ after as u16 }) {
                     nums.insert(after as u16);
                     new2.push(after as u16);
